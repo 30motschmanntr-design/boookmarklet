@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmarklet Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      font-family: monospace;
+      font-size: 14px;
+      padding: 10px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    .output {
+      margin-top: 20px;
+    }
+    .bookmarklet-link {
+      display: inline-block;
+      padding: 10px 15px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bookmarklet Generator</h1>
+
+  <textarea id="code" placeholder="Paste your JavaScript code here..."></textarea>
+  <br>
+  <button onclick="generateBookmarklet()">Generate Bookmarklet</button>
+
+  <div class="output" id="output"></div>
+
+  <script>
+    function generateBookmarklet() {
+      const code = document.getElementById('code').value.trim();
+      if (!code) {
+        alert('Please paste some JavaScript code first!');
+        return;
+      }
+
+      // Minify basic spaces and newlines
+      const minified = code.replace(/\s+/g, ' ').replace(/\s*([{}();,=+])\s*/g, '$1');
+
+      const bookmarklet = 'javascript:(function(){' + minified + '})();';
+
+      const outputDiv = document.getElementById('output');
+      outputDiv.innerHTML = `
+        <p>Drag this link to your bookmarks bar:</p>
+        <a class="bookmarklet-link" href="${bookmarklet}" target="_blank">My Bookmarklet</a>
+        <p>Or copy this code manually:</p>
+        <textarea readonly style="width:100%;height:60px;">${bookmarklet}</textarea>
+      `;
+    }
+  </script>
+
+</body>
+</html>
